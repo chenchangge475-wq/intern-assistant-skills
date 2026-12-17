@@ -299,6 +299,7 @@ def next_sdt_id(xml: str) -> int:
     ids = [int(x) for x in re.findall(r'<w:id w:val="(\d+)"', xml)]
     return (max(ids) if ids else 1000) + 1
 
+
 def load_docx(doc_path: Path):
     if doc_path.exists():
         with zipfile.ZipFile(doc_path) as z:
